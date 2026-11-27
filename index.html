@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7mm — CGI for aircraft &amp; yachts</title>
+  <meta name="description" content="CGI studio for business aviation and yacht builders: stills, animation and real-time configurators.">
+  <meta name="theme-color" content="#E9ECEE">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="assets/fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/air/jet_hero.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#sea">Skip to work</a>
+
+  <header class="nav" data-nav>
+    <a class="brand" href="#top" aria-label="7mm, back to top">7mm</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#sea">Sea</a></li>
+        <li><a href="#air">Air</a></li>
+        <li><a href="#configurators">Configurators</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+      </ul>
+    </nav>
+    <a class="ig" href="https://www.instagram.com/7mmstudio/" target="_blank" rel="noopener" aria-label="7mm on Instagram (opens in a new tab)">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>
+    </a>
+    <a class="nav-cta" href="#contact">Start a project</a>
+  </header>
+
+  <!-- Instrument rail: depth through the Sea section, altitude through Air -->
+  <aside class="rail" aria-hidden="true">
+    <div class="rail-scale"></div>
+    <div class="rail-read"><span data-rail-label>DEPTH</span><b data-rail-value>4.20</b><span data-rail-unit>M</span></div>
+  </aside>
+
+  <main id="top">
+    <!-- HERO: the horizon -->
+    <section class="hero" data-hero aria-label="Introduction">
+      <div class="hero-layer hero-sky">
+        <img src="assets/img/air/jet_hero.jpg" alt="Cutaway render of a business jet on the apron, cabin interior visible through the fuselage" fetchpriority="high">
+      </div>
+      <div class="hero-layer hero-sea" data-hero-sea>
+        <video autoplay muted loop playsinline preload="auto" poster="assets/video/yacht_main_idle_poster.jpg" aria-label="Motor yacht at anchor in a turquoise cove">
+          <source src="assets/video/yacht_main_idle.mp4" type="video/mp4" media="(min-width: 900px)">
+          <source src="assets/video/yacht_main_idle-m.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-line" data-hero-line>
+        <span class="tag tag-l">ATT <b data-att>0.0</b>°</span>
+        <span class="tag tag-r">WL 0.00 m</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="above">We render what flies</span>
+        <span class="below">and what floats.</span>
+      </h1>
+
+      <div class="hero-foot">
+        <p>Stills, animation and real-time configurators for business aviation and yacht builders.</p>
+        <a class="btn btn-light" href="#contact">Start a project</a>
+      </div>
+
+      <a class="scroll-cue" href="#sea" aria-label="Scroll to the work"><i aria-hidden="true"></i>Scroll</a>
+    </section>
+
+    <!-- SEA -->
+    <section class="sea" id="sea" data-zone="sea">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow">Sea · yachts &amp; sailboats</p>
+          <h2>Hulls on water that doesn’t exist&nbsp;yet.</h2>
+          <p class="lede">Launch imagery for boats still in the shed. We model from your lines plan, set the yacht in the cove your buyer has in mind, and keep the scene ready for every new colour, light and season.</p>
+        </header>
+
+        <div class="conditions reveal">
+          <div class="cond-media">
+            <video data-cond-video muted loop playsinline preload="metadata" poster="assets/video/yacht_main_idle_poster.jpg" aria-label="Motor yacht in a cove; lighting changes with the selected condition">
+              <source src="assets/video/yacht_main_idle-m.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="cond-side">
+            <h3>One scene, three conditions</h3>
+            <p>Light and weather change inside the same file. No reshoot, no new model.</p>
+            <div class="seg" role="group" aria-label="Scene condition">
+              <button type="button" aria-pressed="true" data-cond="yacht_main_idle">Day</button>
+              <button type="button" aria-pressed="false" data-cond="yacht_main_night">Night</button>
+              <button type="button" aria-pressed="false" data-cond="yacht_main_rain_around">Rain</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-sea">
+          <figure class="s-a reveal">
+            <img src="assets/img/sea/sail_sunset-960.jpg" srcset="assets/img/sea/sail_sunset-960.jpg 960w, assets/img/sea/sail_sunset.jpg 1228w" sizes="(min-width: 900px) 44vw, 100vw" style="object-position: 50% 72%" alt="Dark-hulled sailing yacht under motor at sunset in a calm bay, islands and an anchored ketch behind" loading="lazy">
+            <figcaption><span>Under way, dusk</span><span>Exterior still</span></figcaption>
+          </figure>
+          <figure class="s-b reveal">
+            <img src="assets/img/sea/motor_02-960.jpg" srcset="assets/img/sea/motor_02-960.jpg 960w, assets/img/sea/motor_02.jpg 1920w" sizes="(min-width: 900px) 22vw, 50vw" alt="Yacht saloon with marble bar, curved glazing and sea view" loading="lazy">
+            <figcaption><span>Saloon</span><span>Interior still</span></figcaption>
+          </figure>
+          <figure class="s-c reveal">
+            <img src="assets/img/sea/motor_05-960.jpg" srcset="assets/img/sea/motor_05-960.jpg 960w, assets/img/sea/motor_05.jpg 1920w" sizes="(min-width: 900px) 22vw, 50vw" alt="Top-down aerial of a motor yacht cutting a wake through dark water" loading="lazy">
+            <figcaption><span>Top-down</span><span>Aerial still</span></figcaption>
+          </figure>
+          <figure class="s-d reveal">
+            <img src="assets/img/sea/motor_01-960.jpg" srcset="assets/img/sea/motor_01-960.jpg 960w, assets/img/sea/motor_01.jpg 1643w" sizes="(min-width: 900px) 44vw, 100vw" style="object-position: 50% 50%" alt="Silver motor yacht at anchor beneath a pine-covered headland at sunset, cabin lights on" loading="lazy">
+            <figcaption><span>At anchor, last light</span><span>Exterior still</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- WATERLINE -->
+    <div class="waterline" data-waterline aria-hidden="true">
+      <div class="wl-rule"><span>WL 0.00</span></div>
+    </div>
+
+    <!-- AIR -->
+    <section class="air" id="air" data-zone="air" data-lb-group>
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow">Air · business aviation</p>
+          <h2>Aircraft that sell before first&nbsp;flight.</h2>
+          <p class="lede">We build the aircraft from your CAD and GA plans, then light it like a photo shoot you could never book: any airport, any hour, cabin open, engine cut away.</p>
+        </header>
+
+        <dl class="offer">
+          <div><dt>Stills</dt><dd>Exterior, cabin and technical cutaways for brochures, sales decks and press.</dd></div>
+          <div><dt>Animation</dt><dd>Walk-ups, fly-bys and cabin tours, cut for launch events and social.</dd></div>
+          <div><dt>Configurators</dt><dd>Livery, cabin layout and materials, live in a browser or on a showroom screen.</dd></div>
+        </dl>
+
+      </div>
+
+      <!-- Full-bleed cutaway: the whole aircraft, cabin visible through the skin -->
+      <figure class="air-feature reveal">
+        <button type="button" class="zoom" data-full="assets/img/air/jet_cutaway-2560.jpg" aria-label="Open full-size image: fuselage cutaway">
+          <img src="assets/img/air/jet_hero-960.jpg" srcset="assets/img/air/jet_hero-960.jpg 960w, assets/img/air/jet_hero.jpg 2200w, assets/img/air/jet_cutaway-2560.jpg 2560w" sizes="100vw" alt="Business jet on the apron with the fuselage rendered transparent, showing club seats, galley and cockpit" loading="lazy">
+        </button>
+        <figcaption class="wrap"><span>Fuselage cutaway: cabin, galley and flight deck in one frame</span><span>Technical still</span></figcaption>
+      </figure>
+
+      <div class="wrap">
+        <div class="air-windows-head">
+          <h3>Seven frames from one aircraft model</h3>
+          <p>Exterior, detail and cabin, all from the same master file. Click any frame to open it full size.</p>
+        </div>
+        <div class="grid grid-air">
+          <figure class="reveal">
+            <button type="button" class="zoom" data-full="assets/img/air/jet_01.jpg" aria-label="Open full-size image: ramp, golden hour">
+              <img src="assets/img/air/jet_01-960.jpg" alt="Business jet on the ramp at sunset with airstair lowered and crew waiting" loading="lazy">
+            </button>
+            <figcaption><span>Ramp, golden hour</span><span>Exterior still</span></figcaption>
+          </figure>
+          <figure class="reveal">
+            <button type="button" class="zoom" data-full="assets/img/air/jet_03.jpg" aria-label="Open full-size image: engine cutaway">
+              <img src="assets/img/air/jet_03-960.jpg" alt="Transparent cutaway of a turbofan engine mounted on the rear fuselage" loading="lazy">
+            </button>
+            <figcaption><span>Engine cutaway</span><span>Technical still</span></figcaption>
+          </figure>
+          <figure class="reveal">
+            <button type="button" class="zoom" data-full="assets/img/air/jet_02.jpg" aria-label="Open full-size image: nose, head-on">
+              <img src="assets/img/air/jet_02-960.jpg" alt="Head-on view of a business jet nose at dusk" loading="lazy">
+            </button>
+            <figcaption><span>Nose, head-on</span><span>Exterior still</span></figcaption>
+          </figure>
+          <figure class="reveal">
+            <button type="button" class="zoom" data-full="assets/img/air/jet_04.jpg" aria-label="Open full-size image: nose gear">
+              <img src="assets/img/air/jet_04-960.jpg" alt="Close-up of nose landing gear with taxi lights" loading="lazy">
+            </button>
+            <figcaption><span>Nose gear</span><span>Detail still</span></figcaption>
+          </figure>
+          <figure class="reveal">
+            <button type="button" class="zoom" data-full="assets/img/air/jet_05.jpg" aria-label="Open full-size image: cabin, forward view">
+              <img src="assets/img/air/jet_05-960.jpg" alt="Cabin looking forward, cream leather seats and walnut bulkhead under a lit ceiling" loading="lazy">
+            </button>
+            <figcaption><span>Cabin, forward</span><span>Interior still</span></figcaption>
+          </figure>
+          <figure class="reveal">
+            <button type="button" class="zoom" data-full="assets/img/air/jet_06.jpg" aria-label="Open full-size image: club seating">
+              <img src="assets/img/air/jet_06-960.jpg" alt="Pair of quilted leather club seats beside a window, table lamp and walnut veneer" loading="lazy">
+            </button>
+            <figcaption><span>Club seating</span><span>Interior still</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIGURATORS -->
+    <section class="config" id="configurators" data-zone="sea">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow">Real-time configurators</p>
+          <h2>Let the buyer choose. Watch it change.</h2>
+          <p class="lede">The same models behind our stills, rebuilt to run live. Buyers pick hull, livery, cabin and trim on a tablet, a showroom wall or a VR headset, and see the result straight away.</p>
+        </header>
+
+        <div class="hull reveal" data-hull>
+          <div class="hull-stage">
+            <img class="is-on" src="assets/img/sea/yacht_still_04-960.jpg" srcset="assets/img/sea/yacht_still_04-960.jpg 960w, assets/img/sea/yacht_still_04.jpg 1920w" sizes="(min-width: 900px) 64vw, 100vw" alt="Sailing yacht with navy hull off a whitewashed island village" data-hull-img="navy">
+            <img src="assets/img/sea/yacht_still_02-960.jpg" srcset="assets/img/sea/yacht_still_02-960.jpg 960w, assets/img/sea/yacht_still_02.jpg 1920w" sizes="(min-width: 900px) 64vw, 100vw" alt="Sailing yacht with burgundy hull in a Norwegian fjord" data-hull-img="burgundy" loading="lazy">
+            <img src="assets/img/sea/yacht_still_03-960.jpg" srcset="assets/img/sea/yacht_still_03-960.jpg 960w, assets/img/sea/yacht_still_03.jpg 1920w" sizes="(min-width: 900px) 64vw, 100vw" alt="Sailing yacht with sage hull among limestone karsts" data-hull-img="sage" loading="lazy">
+            <img src="assets/img/sea/yacht_still_05-960.jpg" srcset="assets/img/sea/yacht_still_05-960.jpg 960w, assets/img/sea/yacht_still_05.jpg 1920w" sizes="(min-width: 900px) 64vw, 100vw" alt="Sailing yacht with graphite hull over a shallow reef" data-hull-img="graphite" loading="lazy">
+            <img src="assets/img/sea/yacht_still_06-960.jpg" srcset="assets/img/sea/yacht_still_06-960.jpg 960w, assets/img/sea/yacht_still_06.jpg 1920w" sizes="(min-width: 900px) 64vw, 100vw" alt="Sailing yacht with white hull on clear blue water" data-hull-img="white" loading="lazy">
+          </div>
+          <div class="hull-panel">
+            <p class="mono">Hull colour</p>
+            <p class="hull-name" data-hull-name aria-live="polite">Navy</p>
+            <div class="swatches" role="radiogroup" aria-label="Hull colour">
+              <button type="button" role="radio" aria-checked="true"  data-hull-pick="navy"     style="--sw:#1C2F5A"><span class="sr">Navy</span></button>
+              <button type="button" role="radio" aria-checked="false" data-hull-pick="burgundy" style="--sw:#5E1620"><span class="sr">Burgundy</span></button>
+              <button type="button" role="radio" aria-checked="false" data-hull-pick="sage"     style="--sw:#7F8E74"><span class="sr">Sage</span></button>
+              <button type="button" role="radio" aria-checked="false" data-hull-pick="graphite" style="--sw:#3A3D40"><span class="sr">Graphite</span></button>
+              <button type="button" role="radio" aria-checked="false" data-hull-pick="white"    style="--sw:#F2F2EE"><span class="sr">White</span></button>
+            </div>
+            <p class="hull-note">Five renders of one hull. In a live configurator the change takes milliseconds, and the whole scene can follow.</p>
+          </div>
+        </div>
+
+        <div class="live reveal">
+          <div class="live-media">
+            <video data-inview muted loop playsinline preload="none" poster="assets/video/configurator_poster.jpg" aria-label="Screen recording of a real-time sailboat configurator: hotspots on the hull, a menu bar and a hull colour picker">
+              <source src="assets/video/configurator.mp4" type="video/mp4" media="(min-width: 900px)">
+              <source src="assets/video/configurator-m.mp4" type="video/mp4">
+            </video>
+            <span class="live-badge mono"><i></i>Recorded in a browser</span>
+          </div>
+          <div class="live-cols">
+            <div>
+              <h3>For yachts</h3>
+              <ul>
+                <li>Hull, deck, sails and upholstery</li>
+                <li>Hotspots that open cabins and lockers</li>
+                <li>Sea state, time of day and camera paths</li>
+              </ul>
+            </div>
+            <div>
+              <h3>For aircraft</h3>
+              <ul>
+                <li>Livery and tail markings</li>
+                <li>Cabin layouts, seats, veneer and stitching</li>
+                <li>Cutaway views for sales and training</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Runs on</h3>
+              <ul>
+                <li>Web browsers, no install</li>
+                <li>Tablets for the sales floor</li>
+                <li>Showroom screens and VR headsets</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="gallery" data-zone="sea" data-lb-group>
+      <div class="wrap">
+        <header class="sec-head gal-head">
+          <div>
+            <p class="eyebrow">Gallery</p>
+            <h2>Every frame, full&nbsp;size.</h2>
+          </div>
+          <div class="seg" role="group" aria-label="Filter gallery">
+            <button type="button" aria-pressed="true" data-filter="all">All <span>17</span></button>
+            <button type="button" aria-pressed="false" data-filter="sea">Yachts <span>10</span></button>
+            <button type="button" aria-pressed="false" data-filter="air">Aircraft <span>7</span></button>
+          </div>
+        </header>
+        <div class="gal-grid" data-gallery>
+          <figure class="gal-item" data-cat="sea">
+            <button type="button" class="zoom" data-full="assets/img/sea/sail_03.jpg" aria-label="Open full-size image: helm at first light">
+              <img src="assets/img/sea/sail_03-960.jpg" alt="Helm and foredeck of a sailing yacht at sunrise, mast and rigging against a pale sky" loading="lazy">
+            </button>
+            <figcaption><span>Helm at first light</span><span>Yacht</span></figcaption>
+          </figure>
+          <figure class="gal-item" data-cat="air">
+            <button type="button" class="zoom" data-full="assets/img/air/jet_cutaway-2560.jpg" aria-label="Open full-size image: fuselage cutaway">
+              <img src="assets/img/air/jet_hero-960.jpg" alt="Business jet on the apron with the fuselage rendered transparent, cabin and cockpit visible" loading="lazy">
+            </button>
+            <figcaption><span>Fuselage cutaway</span><span>Aircraft</span></figcaption>
+          </figure>
+          <figure class="gal-item" data-cat="sea">
+            <button type="button" class="zoom" data-full="assets/img/sea/sail_04.jpg" aria-label="Open full-size image: cockpit lights, dusk">
+              <img src="assets/img/sea/sail_04-960.jpg" alt="Sailing yacht stern with lit cockpit at dusk, islands and anchored boats behind" loading="lazy">
+            </button>
+            <figcaption><span>Cockpit lights, dusk</span><span>Yacht</span></figcaption>
+          </figure>
+          <figure class="gal-item" data-cat="air">
+            <button type="button" class="zoom" data-full="assets/img/air/jet_01.jpg" aria-label="Open full-size image: ramp, golden hour">
+              <img src="assets/img/air/jet_01-960.jpg" alt="Business jet on the ramp at sunset with airstair lowered and crew waiting" loading="lazy">
+            </button>
+            <figcaption><span>Ramp, golden hour</span><span>Aircraft</span></figcaption>
+          </figure>
+          <figure class="gal-item" data-cat="sea">
+            <button type="button" class="zoom" data-full="assets/img/sea/motor_04.jpg" aria-label="Open full-size image: over the reef">
+              <img src="assets/img/sea/motor_04-960.jpg" alt="Aerial of a motor yacht cutting a wake over a turquoise reef" loading="lazy">
+            </button>
+            <figcaption><span>Over the reef</span><span>Yacht</span></figcaption>
+          </figure>
+          <figure class="gal-item" data-cat="air">
+            <button type="button" class="zoom" data-full="assets/img/air/jet_05.jpg" aria-label="Open full-size image: cabin, forward">
+              <img src="assets/img/air/jet_05-960.jpg" alt="Cabin looking forward, cream leather seats and walnut bulkhead under a lit ceiling" loading="lazy">
+            </button>
+            <figcaption><span>Cabin, forward</span><span>Aircraft</span></figcaption>
+          </figure>
+          <figure class="gal-item" data-cat="sea">
+            <button type="button" class="zoom" data-full="assets/img/sea/yacht_still_04.jpg" aria-label="Open full-size image: navy hull">
+              <img src="assets/img/sea/yacht_still_04-960.jpg" alt="Sailing yacht with navy hull off a whitewashed island village" loading="lazy">
+            </button>
+            <figcaption><span>Navy hull</span><span>Yacht</span></figcaption>
+          </figure>
+          <figure class="gal-item" data-cat="air">
+            <button type="button" class="zoom" data-full="assets/img/air/jet_03.jpg" aria-label="Open full-size image: engine cutaway">
+              <img src="assets/img/air/jet_03-960.jpg" alt="Transparent cutaway of a turbofan engine mounted on the rear fuselage" loading="lazy">
+            </button>
+            <figcaption><span>Engine cutaway</span><span>Aircraft</span></figcaption>
+          </figure>
+          <figure class="gal-item" data-cat="sea">
+            <button type="button" class="zoom" data-full="assets/img/sea/sail_05.jpg" aria-label="Open full-size image: under way, wide">
+              <img src="assets/img/sea/sail_05-960.jpg" alt="Dark-hulled sailing yacht under way in a calm bay at sunset" loading="lazy">
+            </button>
+            <figcaption><span>Under way, wide</span><span>Yacht</span></figcaption>
+          </figure>
+          <figure class="gal-item" data-cat="air">
+            <button type="button" class="zoom" data-full="assets/img/air/jet_04.jpg" aria-label="Open full-size image: nose gear">
+              <img src="assets/img/air/jet_04-960.jpg" alt="Close-up of nose landing gear with taxi lights at dusk" loading="lazy">
+            </button>
+            <figcaption><span>Nose gear</span><span>Aircraft</span></figcaption>
+          </figure>
+          <figure class="gal-item" data-cat="sea">
+            <button type="button" class="zoom" data-full="assets/img/sea/motor_01.jpg" aria-label="Open full-size image: at anchor, last light">
+              <img src="assets/img/sea/motor_01-960.jpg" alt="Silver motor yacht at anchor beneath a pine-covered headland at sunset" loading="lazy">
+            </button>
+            <figcaption><span>At anchor, last light</span><span>Yacht</span></figcaption>
+          </figure>
+          <figure class="gal-item" data-cat="air">
+            <button type="button" class="zoom" data-full="assets/img/air/jet_06.jpg" aria-label="Open full-size image: club seating">
+              <img src="assets/img/air/jet_06-960.jpg" alt="Pair of quilted leather club seats beside a window, table lamp and walnut veneer" loading="lazy">
+            </button>
+            <figcaption><span>Club seating</span><span>Aircraft</span></figcaption>
+          </figure>
+          <figure class="gal-item" data-cat="sea">
+            <button type="button" class="zoom" data-full="assets/img/sea/yacht_still_02.jpg" aria-label="Open full-size image: burgundy hull, fjord">
+              <img src="assets/img/sea/yacht_still_02-960.jpg" alt="Sailing yacht with burgundy hull in a Norwegian fjord" loading="lazy">
+            </button>
+            <figcaption><span>Burgundy hull, fjord</span><span>Yacht</span></figcaption>
+          </figure>
+          <figure class="gal-item" data-cat="air">
+            <button type="button" class="zoom" data-full="assets/img/air/jet_02.jpg" aria-label="Open full-size image: nose, head-on">
+              <img src="assets/img/air/jet_02-960.jpg" alt="Head-on view of a business jet nose at dusk" loading="lazy">
+            </button>
+            <figcaption><span>Nose, head-on</span><span>Aircraft</span></figcaption>
+          </figure>
+          <figure class="gal-item" data-cat="sea">
+            <button type="button" class="zoom" data-full="assets/img/sea/motor_02.jpg" aria-label="Open full-size image: saloon">
+              <img src="assets/img/sea/motor_02-960.jpg" alt="Yacht saloon with marble bar, curved glazing and sea view" loading="lazy">
+            </button>
+            <figcaption><span>Saloon</span><span>Yacht</span></figcaption>
+          </figure>
+          <figure class="gal-item" data-cat="sea">
+            <button type="button" class="zoom" data-full="assets/img/sea/sail_sunset.jpg" aria-label="Open full-size image: under way, dusk">
+              <img src="assets/img/sea/sail_sunset-960.jpg" alt="Dark-hulled sailing yacht under motor at sunset, islands behind" loading="lazy">
+            </button>
+            <figcaption><span>Under way, dusk</span><span>Yacht</span></figcaption>
+          </figure>
+          <figure class="gal-item" data-cat="sea">
+            <button type="button" class="zoom" data-full="assets/img/sea/motor_05.jpg" aria-label="Open full-size image: top-down">
+              <img src="assets/img/sea/motor_05-960.jpg" alt="Top-down aerial of a motor yacht cutting a wake through dark water" loading="lazy">
+            </button>
+            <figcaption><span>Top-down</span><span>Yacht</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact" data-zone="sea">
+      <div class="wrap">
+        <p class="eyebrow">Start a project</p>
+        <h2>Send us the GA&nbsp;plan.</h2>
+        <p class="lede">Tell us the aircraft or hull, what you need delivered and by when. We reply with a scope, a timeline and a price.</p>
+        <div class="contact-row">
+          <a class="btn btn-sea" href="mailto:hello@7mm.studio?subject=New%20project">Email the studio</a>
+          <a class="contact-mail mono" href="mailto:hello@7mm.studio">hello@7mm.studio</a>
+          <a class="ig ig-label mono" href="https://www.instagram.com/7mmstudio/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>
+            @7mmstudio
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <span class="brand">7mm</span>
+      <span class="mono">CGI for aircraft &amp; yachts</span>
+      <span class="foot-end">
+        <a class="ig" href="https://www.instagram.com/7mmstudio/" target="_blank" rel="noopener" aria-label="7mm on Instagram (opens in a new tab)">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>
+        </a>
+        <span class="mono">© <span data-year>2026</span></span>
+      </span>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" data-lightbox aria-label="Image viewer">
+    <img data-lb-img alt="">
+    <p class="lb-cap mono" data-lb-cap></p>
+    <button type="button" class="lb-btn lb-prev" data-lb-prev aria-label="Previous image">←</button>
+    <button type="button" class="lb-btn lb-next" data-lb-next aria-label="Next image">→</button>
+    <button type="button" class="lb-btn lb-close" data-lb-close aria-label="Close viewer">×</button>
+  </dialog>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
