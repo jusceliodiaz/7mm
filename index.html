@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>7mm — CGI for aircraft &amp; yachts</title>
-  <meta name="description" content="CGI studio for business aviation and yacht builders: stills, animation and real-time configurators.">
-  <meta name="theme-color" content="#E9ECEE">
+  <title>7mm — CGI for yachts</title>
+  <meta name="description" content="CGI studio for yacht builders: stills, animation and real-time configurators. Aircraft work in the gallery.">
+  <meta name="theme-color" content="#07222A">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="assets/fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/air/jet_hero.jpg">
+  <link rel="preload" as="image" href="assets/video/yacht_main_idle_poster.jpg">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-zone="sea">
   <a class="skip" href="#sea">Skip to work</a>
 
   <header class="nav" data-nav>
@@ -22,7 +22,6 @@
     <nav aria-label="Main">
       <ul>
         <li><a href="#sea">Sea</a></li>
-        <li><a href="#air">Air</a></li>
         <li><a href="#configurators">Configurators</a></li>
         <li><a href="#gallery">Gallery</a></li>
       </ul>
@@ -33,36 +32,34 @@
     <a class="nav-cta" href="#contact">Start a project</a>
   </header>
 
-  <!-- Instrument rail: depth through the Sea section, altitude through Air -->
+  <!-- Instrument rail: depth gauge from the surface (hero) down through the Sea section -->
   <aside class="rail" aria-hidden="true">
     <div class="rail-scale"></div>
-    <div class="rail-read"><span data-rail-label>DEPTH</span><b data-rail-value>4.20</b><span data-rail-unit>M</span></div>
+    <div class="rail-read"><span data-rail-label>DEPTH</span><b data-rail-value>0.00</b><span data-rail-unit>M</span></div>
   </aside>
 
   <main id="top">
-    <!-- HERO: the horizon -->
+    <!-- HERO: a waterline across the yacht — sharp above, underwater below; tilts like the boat's trim -->
     <section class="hero" data-hero aria-label="Introduction">
-      <div class="hero-layer hero-sky">
-        <img src="assets/img/air/jet_hero.jpg" alt="Cutaway render of a business jet on the apron, cabin interior visible through the fuselage" fetchpriority="high">
-      </div>
       <div class="hero-layer hero-sea" data-hero-sea>
         <video autoplay muted loop playsinline preload="auto" poster="assets/video/yacht_main_idle_poster.jpg" aria-label="Motor yacht at anchor in a turquoise cove">
           <source src="assets/video/yacht_main_idle.mp4" type="video/mp4" media="(min-width: 900px)">
           <source src="assets/video/yacht_main_idle-m.mp4" type="video/mp4">
         </video>
       </div>
+      <div class="hero-under" aria-hidden="true"></div>
       <div class="hero-line" data-hero-line>
-        <span class="tag tag-l">ATT <b data-att>0.0</b>°</span>
+        <span class="tag tag-l">TRIM <b data-att>0.0</b>°</span>
         <span class="tag tag-r">WL 0.00 m</span>
       </div>
 
       <h1 class="hero-title">
-        <span class="above">We render what flies</span>
-        <span class="below">and what floats.</span>
+        <span class="above">Above the waterline</span>
+        <span class="below">and below it.</span>
       </h1>
 
       <div class="hero-foot">
-        <p>Stills, animation and real-time configurators for business aviation and yacht builders.</p>
+        <p>Stills, animation and real-time configurators for shipyards, yacht designers and brokers.</p>
         <a class="btn btn-light" href="#contact">Start a project</a>
       </div>
 
@@ -111,82 +108,6 @@
           <figure class="s-d reveal">
             <img src="assets/img/sea/motor_01-960.jpg" srcset="assets/img/sea/motor_01-960.jpg 960w, assets/img/sea/motor_01.jpg 1643w" sizes="(min-width: 900px) 44vw, 100vw" style="object-position: 50% 50%" alt="Silver motor yacht at anchor beneath a pine-covered headland at sunset, cabin lights on" loading="lazy">
             <figcaption><span>At anchor, last light</span><span>Exterior still</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- WATERLINE -->
-    <div class="waterline" data-waterline aria-hidden="true">
-      <div class="wl-rule"><span>WL 0.00</span></div>
-    </div>
-
-    <!-- AIR -->
-    <section class="air" id="air" data-zone="air" data-lb-group>
-      <div class="wrap">
-        <header class="sec-head">
-          <p class="eyebrow">Air · business aviation</p>
-          <h2>Aircraft that sell before first&nbsp;flight.</h2>
-          <p class="lede">We build the aircraft from your CAD and GA plans, then light it like a photo shoot you could never book: any airport, any hour, cabin open, engine cut away.</p>
-        </header>
-
-        <dl class="offer">
-          <div><dt>Stills</dt><dd>Exterior, cabin and technical cutaways for brochures, sales decks and press.</dd></div>
-          <div><dt>Animation</dt><dd>Walk-ups, fly-bys and cabin tours, cut for launch events and social.</dd></div>
-          <div><dt>Configurators</dt><dd>Livery, cabin layout and materials, live in a browser or on a showroom screen.</dd></div>
-        </dl>
-
-      </div>
-
-      <!-- Full-bleed cutaway: the whole aircraft, cabin visible through the skin -->
-      <figure class="air-feature reveal">
-        <button type="button" class="zoom" data-full="assets/img/air/jet_cutaway-2560.jpg" aria-label="Open full-size image: fuselage cutaway">
-          <img src="assets/img/air/jet_hero-960.jpg" srcset="assets/img/air/jet_hero-960.jpg 960w, assets/img/air/jet_hero.jpg 2200w, assets/img/air/jet_cutaway-2560.jpg 2560w" sizes="100vw" alt="Business jet on the apron with the fuselage rendered transparent, showing club seats, galley and cockpit" loading="lazy">
-        </button>
-        <figcaption class="wrap"><span>Fuselage cutaway: cabin, galley and flight deck in one frame</span><span>Technical still</span></figcaption>
-      </figure>
-
-      <div class="wrap">
-        <div class="air-windows-head">
-          <h3>Seven frames from one aircraft model</h3>
-          <p>Exterior, detail and cabin, all from the same master file. Click any frame to open it full size.</p>
-        </div>
-        <div class="grid grid-air">
-          <figure class="reveal">
-            <button type="button" class="zoom" data-full="assets/img/air/jet_01.jpg" aria-label="Open full-size image: ramp, golden hour">
-              <img src="assets/img/air/jet_01-960.jpg" alt="Business jet on the ramp at sunset with airstair lowered and crew waiting" loading="lazy">
-            </button>
-            <figcaption><span>Ramp, golden hour</span><span>Exterior still</span></figcaption>
-          </figure>
-          <figure class="reveal">
-            <button type="button" class="zoom" data-full="assets/img/air/jet_03.jpg" aria-label="Open full-size image: engine cutaway">
-              <img src="assets/img/air/jet_03-960.jpg" alt="Transparent cutaway of a turbofan engine mounted on the rear fuselage" loading="lazy">
-            </button>
-            <figcaption><span>Engine cutaway</span><span>Technical still</span></figcaption>
-          </figure>
-          <figure class="reveal">
-            <button type="button" class="zoom" data-full="assets/img/air/jet_02.jpg" aria-label="Open full-size image: nose, head-on">
-              <img src="assets/img/air/jet_02-960.jpg" alt="Head-on view of a business jet nose at dusk" loading="lazy">
-            </button>
-            <figcaption><span>Nose, head-on</span><span>Exterior still</span></figcaption>
-          </figure>
-          <figure class="reveal">
-            <button type="button" class="zoom" data-full="assets/img/air/jet_04.jpg" aria-label="Open full-size image: nose gear">
-              <img src="assets/img/air/jet_04-960.jpg" alt="Close-up of nose landing gear with taxi lights" loading="lazy">
-            </button>
-            <figcaption><span>Nose gear</span><span>Detail still</span></figcaption>
-          </figure>
-          <figure class="reveal">
-            <button type="button" class="zoom" data-full="assets/img/air/jet_05.jpg" aria-label="Open full-size image: cabin, forward view">
-              <img src="assets/img/air/jet_05-960.jpg" alt="Cabin looking forward, cream leather seats and walnut bulkhead under a lit ceiling" loading="lazy">
-            </button>
-            <figcaption><span>Cabin, forward</span><span>Interior still</span></figcaption>
-          </figure>
-          <figure class="reveal">
-            <button type="button" class="zoom" data-full="assets/img/air/jet_06.jpg" aria-label="Open full-size image: club seating">
-              <img src="assets/img/air/jet_06-960.jpg" alt="Pair of quilted leather club seats beside a window, table lamp and walnut veneer" loading="lazy">
-            </button>
-            <figcaption><span>Club seating</span><span>Interior still</span></figcaption>
           </figure>
         </div>
       </div>
@@ -389,8 +310,8 @@
         <h2>Send us the GA&nbsp;plan.</h2>
         <p class="lede">Tell us the aircraft or hull, what you need delivered and by when. We reply with a scope, a timeline and a price.</p>
         <div class="contact-row">
-          <a class="btn btn-sea" href="mailto:hello@7mm.studio?subject=New%20project">Email the studio</a>
-          <a class="contact-mail mono" href="mailto:hello@7mm.studio">hello@7mm.studio</a>
+          <a class="btn btn-sea" href="mailto:7mmcreative@gmail.com?subject=New%20project">Email the studio</a>
+          <a class="contact-mail mono" href="mailto:7mmcreative@gmail.com">7mmcreative@gmail.com</a>
           <a class="ig ig-label mono" href="https://www.instagram.com/7mmstudio/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>
             @7mmstudio

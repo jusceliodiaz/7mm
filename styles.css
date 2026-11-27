@@ -45,8 +45,8 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--haze);
-  color: var(--ink);
+  background: var(--abyss);
+  color: var(--foam);
   font: 400 1.0625rem/1.6 var(--f-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -91,7 +91,6 @@ h3 {
   display: flex; align-items: center; gap: .75rem;
 }
 .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
-.air .eyebrow { color: #A85A22; }
 [data-zone="sea"] .eyebrow { color: var(--lagoon); }
 .lede { font-size: clamp(1.0625rem, 1.35vw, 1.25rem); max-width: 56ch; margin: 1.5rem 0 0; opacity: .86; }
 
@@ -166,7 +165,7 @@ body[data-zone="sea"] .nav-cta:hover { color: var(--abyss); }
 }
 .rail[data-zone="sea"] .rail-read::after { background: var(--lagoon); }
 
-/* ---------- Hero: the horizon ---------- */
+/* ---------- Hero: the waterline ---------- */
 .hero {
   --yl: 50%; --yr: 50%; --tilt: 0deg;
   position: relative; height: 100svh; min-height: 600px; overflow: hidden;
@@ -174,25 +173,18 @@ body[data-zone="sea"] .nav-cta:hover { color: var(--abyss); }
 }
 .hero-layer { position: absolute; inset: 0; }
 .hero-layer img, .hero-layer video { width: 100%; height: 100%; object-fit: cover; }
-.hero-sea video { object-position: 50% 62%; }
-.hero-sky {
-  z-index: 2;
-  clip-path: polygon(0 0, 100% 0, 100% var(--yr), 0 var(--yl));
-  background: var(--haze);
-}
-.hero-sky img { object-position: 50% 38%; filter: saturate(.9); }
-.hero-sky::before { /* top haze keeps the nav legible */
-  content: ""; position: absolute; inset: 0 0 auto 0; height: 22%; z-index: 1;
-  background: linear-gradient(to bottom, rgba(233,236,238,.7), rgba(233,236,238,0));
-}
-.hero-sky::after { /* atmospheric haze thickens toward the horizon; rotates with it so its edge always sits on the line */
-  content: ""; position: absolute; left: -10%; right: -10%; top: -20%; height: 70%;
-  transform: rotate(var(--tilt)); transform-origin: 50% 100%;
-  background: linear-gradient(to top, rgba(233,236,238,.9) 0, rgba(233,236,238,.6) 22%, rgba(233,236,238,0) 52%);
-}
-.hero-sea::after {
+.hero-sea video { object-position: 50% 50%; }
+.hero-sea::after { /* top shade keeps the nav legible; bottom shade under the copy */
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(7,34,42,.72), rgba(7,34,42,.1) 45%, rgba(7,34,42,.25));
+  background: linear-gradient(to bottom, rgba(7,34,42,.55), rgba(7,34,42,0) 24%, rgba(7,34,42,0) 70%, rgba(7,34,42,.55));
+}
+/* below the waterline: the same frame seen underwater — cooler, deeper, slightly softened */
+.hero-under {
+  position: absolute; inset: 0; z-index: 2;
+  clip-path: polygon(0 var(--yl), 100% var(--yr), 100% 100%, 0 100%);
+  -webkit-backdrop-filter: blur(2px) saturate(1.35) hue-rotate(-10deg) brightness(.78);
+  backdrop-filter: blur(2px) saturate(1.35) hue-rotate(-10deg) brightness(.78);
+  background: linear-gradient(to bottom, rgba(20,120,130,.22), rgba(7,34,42,.55));
 }
 .hero-line {
   position: absolute; z-index: 3; left: -5%; right: -5%; top: 50%;
@@ -221,7 +213,7 @@ body[data-zone="sea"] .nav-cta:hover { color: var(--abyss); }
 .hero-title span { display: block; }
 .hero-title .above {
   position: absolute; bottom: .32em; left: var(--gutter);
-  color: var(--ink);
+  color: #fff; text-shadow: 0 2px 24px rgba(7,34,42,.45);
 }
 .hero-title .below {
   position: absolute; top: .3em; left: var(--gutter);
@@ -267,23 +259,12 @@ body[data-zone="sea"] .nav-cta:hover { color: var(--abyss); }
 @keyframes fade { from { opacity: 0; } }
 
 /* ---------- Sections ---------- */
-section.air, section.sea, section.config, section.contact {
+section.sea, section.config, section.contact {
   padding-block: clamp(80px, 12vw, 160px);
 }
 .sec-head { margin-bottom: clamp(40px, 6vw, 72px); }
-.air { background: var(--haze); }
-section.sea { padding-bottom: clamp(32px, 4vw, 56px); }
 .sea, .config, .contact { background: var(--abyss); color: var(--foam); }
 .config { background: var(--abyss-2); }
-
-/* offer list */
-.offer {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 48px);
-  margin: 0 0 clamp(48px, 7vw, 96px); padding-top: 28px;
-  border-top: 1px solid rgba(13,27,36,.18);
-}
-.offer dt { font-family: var(--f-display); font-weight: 600; font-stretch: 112%; font-variation-settings: "wdth" 112; margin-bottom: .4rem; }
-.offer dd { margin: 0; color: var(--steel); max-width: 34ch; }
 
 /* figures */
 figure { margin: 0; }
@@ -298,33 +279,6 @@ figcaption span:last-child { opacity: .55; }
 /* Zoomable image button */
 .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .zoom:focus-visible { outline-offset: 6px; }
-
-/* Full-bleed cutaway */
-.air-feature { margin: 0 0 clamp(56px, 8vw, 112px); }
-.air-feature .zoom img { width: 100%; aspect-ratio: 2.2 / 1; object-fit: cover; object-position: 50% 55%; }
-.air-feature figcaption { margin-top: .9rem; }
-
-.air-windows-head {
-  display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap;
-  margin-bottom: clamp(28px, 4vw, 48px);
-}
-.air-windows-head h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 400; font-stretch: 125%; font-variation-settings: "wdth" 125; }
-.air-windows-head p { margin: 0; color: var(--steel); max-width: 40ch; }
-
-/* Air gallery: rows of cabin windows */
-.grid-air {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 48px) clamp(16px, 2.4vw, 40px);
-  align-items: start;
-}
-.grid-air figure:nth-child(3n+2) { margin-top: clamp(32px, 6vw, 96px); }
-.grid-air .zoom img {
-  aspect-ratio: 10 / 16;
-  border-radius: 46% / 26%;
-  box-shadow: inset 0 0 0 1px rgba(13,27,36,.08), 0 30px 50px -30px rgba(13,27,36,.35);
-  transition: transform .8s var(--ease), border-radius .8s var(--ease);
-}
-.grid-air .zoom:hover img, .grid-air .zoom:focus-visible img { border-radius: 38% / 18%; transform: translateY(-6px); }
-.grid-air figcaption { flex-direction: column; gap: .15rem; text-align: center; }
 
 /* Lightbox */
 .lightbox {
@@ -346,20 +300,6 @@ figcaption span:last-child { opacity: .55; }
 @media (max-width: 700px) {
   .lightbox img { max-width: 100vw; max-height: calc(100dvh - 160px); border-radius: 0; }
   .lb-prev, .lb-next { top: auto; bottom: 60px; transform: none; }
-}
-
-/* Waterline */
-.waterline {
-  position: relative; height: clamp(200px, 36vh, 380px);
-  /* surfacing: deep water rises to the surface, then open sky */
-  background: linear-gradient(to bottom, var(--abyss) 0%, #1C5A63 48%, #9FC3C4 50%, var(--haze) 54%, var(--haze) 100%);
-}
-.wl-rule {
-  position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255,255,255,.85);
-}
-.wl-rule span {
-  position: absolute; left: var(--gutter); top: -22px;
-  font-family: var(--f-mono); font-size: .6875rem; letter-spacing: .14em; color: var(--foam);
 }
 
 /* Conditions demo */
@@ -502,18 +442,7 @@ section.gallery { padding-block: clamp(80px, 12vw, 160px); background: var(--aby
   .nav { gap: .75rem; }
   .tag-r { right: calc(5% + var(--gutter)); }
   .hero-foot { flex-direction: column; align-items: flex-start; padding-right: var(--gutter); gap: 1.25rem; }
-  .offer, .live-cols { grid-template-columns: 1fr; }
-  .grid-air {
-    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 58%;
-    overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px;
-    margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter);
-    scrollbar-width: none;
-  }
-  .grid-air::-webkit-scrollbar { display: none; }
-  .grid-air figure { scroll-snap-align: start; }
-  .grid-air figure:nth-child(3n+2) { margin-top: 0; }
-  .air-feature .zoom img { aspect-ratio: 4 / 3; object-position: 40% 55%; }
-  .conditions, .hull { grid-template-columns: 1fr; }
+  .live-cols, .conditions, .hull { grid-template-columns: 1fr; }
   .grid-sea { grid-template-columns: 1fr 1fr; }
   .s-a { grid-column: 1 / -1; grid-row: auto; }
   .s-b { grid-column: 1; grid-row: auto; }
@@ -528,5 +457,4 @@ section.gallery { padding-block: clamp(80px, 12vw, 160px); background: var(--aby
   .hero-title .above, .hero-title .below { max-width: 11ch; }
   .tag-l { display: none; }
   .scroll-cue { left: auto; right: var(--gutter); transform: none; }
-  .grid-air { grid-auto-columns: 72%; }
 }

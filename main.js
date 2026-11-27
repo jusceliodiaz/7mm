@@ -48,28 +48,21 @@
   }
 
   /* ---------- Nav colour + rail readout ----------
-     Page order: hero → Sea → waterline → Air → the rest.
-     The rail reads depth through Sea, rising to 0 at the waterline, then altitude through Air. */
+     Page order: hero → Sea → Configurators → Gallery → Contact.
+     The rail reads depth: 0.00 m at the hero's waterline, diving to 4.20 m by the end of Sea. */
   const nav = document.querySelector('[data-nav]');
   const rail = document.querySelector('.rail');
   const heroEl = document.querySelector('[data-hero]');
-  const waterline = document.querySelector('[data-waterline]');
   const seaSec = document.getElementById('sea');
-  const airSec = document.getElementById('air');
   const zoned = Array.from(document.querySelectorAll('main > [data-zone]'));
-  const railLabel = document.querySelector('[data-rail-label]');
   const railValue = document.querySelector('[data-rail-value]');
-  const railUnit = document.querySelector('[data-rail-unit]');
   const scale = document.querySelector('.rail-scale');
-  const fmt = new Intl.NumberFormat('en-US');
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
 
   // which colour zone sits under a given viewport y
   const zoneAt = (vy, forRail = false) => {
     const hr = heroEl.getBoundingClientRect();
-    if (vy >= hr.top && vy < hr.bottom) return forRail ? 'hero' : 'air'; // nav sits on light sky; rail straddles the photo
-    const wr = waterline.getBoundingClientRect();
-    if (vy >= wr.top && vy < wr.bottom) return vy < wr.top + wr.height / 2 ? 'sea' : 'air';
+    if (vy >= hr.top && vy < hr.bottom) return forRail ? 'hero' : 'sea'; // hero is a dark-shaded video: light nav, white rail
     for (const el of zoned) {
       const r = el.getBoundingClientRect();
       if (vy >= r.top && vy < r.bottom) return el.dataset.zone;
@@ -88,28 +81,14 @@
     if (document.body.dataset.zone !== navZone) document.body.dataset.zone = navZone;
 
     const probe = vh * 0.5;                          // viewport line the rail points at
-    const seaTop = seaSec.getBoundingClientRect().top;
-    const wr = waterline.getBoundingClientRect();
-    const wlMid = wr.top + wr.height / 2;
-    const airBottom = airSec.getBoundingClientRect().bottom;
+    const sr = seaSec.getBoundingClientRect();
 
-    // visible from the hero through the end of Air
-    rail.classList.toggle('is-on', probe < airBottom);
+    // visible from the hero through the end of Sea
+    rail.classList.toggle('is-on', probe < sr.bottom);
     rail.dataset.zone = zoneAt(probe, true);
 
-    if (probe < wlMid) {
-      // hero sits at the surface (0.00), the Sea section dives and comes back up to the waterline
-      const t = clamp01((probe - seaTop) / Math.max(1, wlMid - seaTop));
-      railLabel.textContent = 'DEPTH';
-      railValue.textContent = (Math.sin(Math.PI * t) * 4.2).toFixed(2);
-      railUnit.textContent = 'M';
-    } else {
-      const t = clamp01((probe - wlMid) / Math.max(1, airBottom - wlMid));
-      const ft = Math.round(t * 41000 / 100) * 100;
-      railLabel.textContent = 'ALT';
-      railValue.textContent = fmt.format(ft).replace(/,/g, ' ');
-      railUnit.textContent = 'FT';
-    }
+    const t = clamp01((probe - sr.top) / Math.max(1, sr.height));
+    railValue.textContent = (t * 4.2).toFixed(2);
     if (scale) scale.style.setProperty('--rail-shift', (-(y * 0.15) % 50).toFixed(1) + 'px');
   };
   window.addEventListener('scroll', () => {
